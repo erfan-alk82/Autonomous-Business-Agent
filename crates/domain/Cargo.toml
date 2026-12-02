@@ -1,0 +1,12 @@
+[package]
+name = "domain"
+description = "Pure domain types and business rules; intentionally free of I/O and framework dependencies."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

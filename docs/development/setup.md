@@ -138,6 +138,23 @@ Health endpoint:
 http://localhost:8000/health
 ```
 
+### Building Rust with Docker (no local C++ build tools)
+
+On Windows, the native `x86_64-pc-windows-msvc` toolchain needs the Visual Studio C++ Build Tools for linking. If you prefer not to install them, run Cargo inside the official Rust image instead. Edit code in VS Code as usual; only compilation happens in the container.
+
+From the repository root (Git Bash or any POSIX shell):
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -it \
+  -v "$(pwd -W 2>/dev/null || pwd):/work" \
+  -v aba-cargo-registry:/usr/local/cargo/registry \
+  -v aba-cargo-target:/work/target \
+  -w /work rust:1.100-slim \
+  sh -c "rustup component add clippy rustfmt && cargo test --workspace"
+```
+
+Replace the final command with `cargo build`, `cargo clippy --workspace --all-targets`, or `cargo fmt --all` as needed. The named volumes cache downloaded crates and build output between runs, so only the first build is slow.
+
 ## 7. Python AI Service
 
 Run:
