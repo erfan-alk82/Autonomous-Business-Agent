@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --paper: oklch(97.5% 0.008 85);
+  --ink: oklch(20% 0.01 60);
+  --muted: oklch(46% 0.012 60);
+  --line: oklch(88% 0.01 80);
+  /* Accent is reserved for the human-approval gate, not decoration. */
+  --accent: oklch(58% 0.19 38);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(17% 0.008 60);
+    --ink: oklch(94% 0.008 85);
+    --muted: oklch(72% 0.01 80);
+    --line: oklch(30% 0.01 60);
+    --accent: oklch(72% 0.17 45);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Faint ledger grid that fades out toward the bottom of the page. */
+.bg-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.6;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
