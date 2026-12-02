@@ -62,7 +62,27 @@ This project uses a hybrid architecture:
 
 Do not move responsibilities between Rust and Python without reviewing the architecture documentation and ADRs.
 
-## 4. Agent Safety and Execution Rules
+## 4. Specialized Rule Categories
+
+When working on specific technical domains, you MUST consult the corresponding rule file in `.claude/rules/`:
+
+| Domain                 | Rule File                             | Scope & Key Areas                                                                                |
+| ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Rust Engineering**   | `.claude/rules/rust-engineering.md`   | Ownership, Error Handling, Axum, Tokio, Architecture patterns for `apps/api-rust/` and `crates/` |
+| **Python Engineering** | `.claude/rules/python-engineering.md` | FastAPI, Type Hints, Async patterns, Modular structure for `apps/ai-python/`                     |
+| **AI/ML Engineering**  | `.claude/rules/ai-ml-engineering.md`  | LLM integration, Prompt Engineering, RAG implementation, Evaluation frameworks                   |
+| **Agent Engineering**  | `.claude/rules/agent-engineering.md`  | Agent design patterns, Workflow orchestration, Tool Calling mechanisms                           |
+| **MCP**                | `.claude/rules/mcp.md`                | MCP Server/Client development, Integration patterns, Security considerations                     |
+| **Database**           | `.claude/rules/database.md`           | PostgreSQL optimization, SQLx usage, Schema design, Migration strategies                         |
+| **Testing/TDD**        | `.claude/rules/testing-tdd.md`        | Unit testing, Integration testing, Agent-specific testing approaches                             |
+| **Security**           | `.claude/rules/security.md`           | Permission checks, Secrets management, Vulnerability scanning                                    |
+| **Architecture**       | `.claude/rules/architecture.md`       | System design principles, Service boundaries, ADR maintenance                                    |
+| **Code Review**        | `.claude/rules/code-review.md`        | Quality standards, Risk assessment, Review checklists                                            |
+| **Documentation**      | `.claude/rules/documentation.md`      | ADR standards, Code documentation, README maintenance                                            |
+
+**Implementation Requirement**: These rule files contain mandatory standards for their respective domains. Read and apply the relevant rule file(s) before implementing changes in that domain.
+
+## 5. Agent Safety and Execution Rules
 
 - Treat all LLM-generated plans and tool arguments as untrusted input.
 - Never allow an AI-generated plan to bypass Rust-side validation and authorization.
@@ -70,37 +90,39 @@ Do not move responsibilities between Rust and Python without reviewing the archi
 - Never execute external actions merely because an LLM suggested them.
 - Keep tool execution controlled, auditable, and permission-aware.
 
-## 5. Engineering Standards
+## 6. Engineering Standards
 
 - Prefer maintainable, modular, testable implementations.
 - Follow the conventions in `docs/development/coding-standards.md`.
+- **Follow the specialized rules in `.claude/rules/` relevant to the current task.**
 - Add or update tests when changing behavior.
 - Handle errors explicitly.
 - Avoid unnecessary dependencies and abstractions.
 - Do not introduce secrets, credentials, or real API keys into the repository.
 - Keep `.env.example` updated when environment variables change.
 
-## 6. Implementation Workflow
+## 7. Implementation Workflow
 
 For each task:
 
 1. Review the relevant documentation.
-2. Inspect the existing implementation before changing anything.
-3. Identify the affected components and dependencies.
-4. Explain the implementation approach for non-trivial changes.
-5. Implement the smallest maintainable solution.
-6. Run relevant tests, formatting, and linting.
-7. Update documentation if behavior, setup, APIs, or architecture changed.
-8. Summarize changed files, validation results, and remaining concerns.
+2. **Read the relevant rule file(s) from `.claude/rules/` based on the domain (Rust, Python, AI/ML, Agent, MCP, Database, Testing, Security, Architecture, or Documentation).**
+3. Inspect the existing implementation before changing anything.
+4. Identify the affected components and dependencies.
+5. Explain the implementation approach for non-trivial changes.
+6. Implement the smallest maintainable solution following both general and domain-specific rules.
+7. Run relevant tests, formatting, and linting.
+8. Update documentation if behavior, setup, APIs, or architecture changed.
+9. Summarize changed files, validation results, and remaining concerns.
 
-## 7. Scope Control
+## 8. Scope Control
 
 - Follow the current roadmap and sprint priorities.
 - Do not implement future-phase features unless explicitly requested.
 - Do not add Redis, MCP integrations, or additional infrastructure prematurely.
 - Avoid unnecessary rewrites of working code.
 
-## 8. Communication
+## 9. Communication
 
 When uncertain about an architectural decision, ask before making a potentially breaking change.
 

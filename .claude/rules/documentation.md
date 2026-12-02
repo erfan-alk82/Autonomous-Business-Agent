@@ -1,42 +1,24 @@
-# Documentation Rules
+﻿# Documentation Rules
 
-These rules apply to all work performed in this repository.
+## ADRs (Architecture Decision Records)
+- All architectural decisions must be recorded in docs/decisions/.
+- Format: Context, Decision, Consequences (positive and negative).
+- Number sequentially (0001, 0002, etc.).
+- Update ADRs when decisions change; don't delete old ones.
 
-## Documentation First
+## Code Documentation
+- Explain "why" not "what" in comments.
+- **Rust**: Public APIs must have doc comments (///).
+- **Python**: Public functions must have docstrings (Google style).
+- **TypeScript**: TSDoc for exported functions and components.
 
-- Documentation must be reviewed before implementation.
-- Existing ADRs must be respected.
-- Do not assume undocumented behavior.
-- If documentation conflicts with the code, identify the conflict before changing either.
+## API Documentation
+- OpenAPI/Swagger for FastAPI (auto-generated).
+- rustdoc for Rust crates (generate with cargo doc).
+- Maintain docs/api/ for high-level API guides.
 
-## Keep Documentation Updated
-
-Whenever a change affects any of the following, update the relevant documentation:
-
-- System architecture
-- Component responsibilities
-- API endpoints or contracts
-- Database schema
-- Environment variables
-- Installation or development setup
-- Security and authorization behavior
-- Agent workflows
-- Tool execution and human approval
-
-## ADR Policy
-
-For significant architectural decisions:
-
-1. Explain the problem.
-2. List considered alternatives.
-3. Explain the selected approach.
-4. Document consequences and trade-offs.
-5. Create or update an ADR under `docs/decisions/`.
-
-Never silently replace an existing architectural decision.
-
-## Language
-
-All repository documentation must be written in English.
-
-Keep documentation concise, accurate, and consistent with the actual implementation.
+## Maintenance
+- Documentation is part of Definition of Done.
+- Review docs in every PR.
+- Keep docs/development/roadmap.md synchronized with sprint progress.
+- Update README.md when adding major features or changing setup instructions.
