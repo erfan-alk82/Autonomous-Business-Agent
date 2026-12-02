@@ -138,6 +138,23 @@ Health endpoint:
 http://localhost:8000/health
 ```
 
+### Building Rust with Docker (no local C++ build tools)
+
+On Windows, the native `x86_64-pc-windows-msvc` toolchain needs the Visual Studio C++ Build Tools for linking. If you prefer not to install them, run Cargo inside the official Rust image instead. Edit code in VS Code as usual; only compilation happens in the container.
+
+From the repository root (Git Bash or any POSIX shell):
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -it \
+  -v "$(pwd -W 2>/dev/null || pwd):/work" \
+  -v aba-cargo-registry:/usr/local/cargo/registry \
+  -v aba-cargo-target:/work/target \
+  -w /work rust:1.100-slim \
+  sh -c "rustup component add clippy rustfmt && cargo test --workspace"
+```
+
+Replace the final command with `cargo build`, `cargo clippy --workspace --all-targets`, or `cargo fmt --all` as needed. The named volumes cache downloaded crates and build output between runs, so only the first build is slow.
+
 ## 7. Python AI Service
 
 Run:
@@ -186,21 +203,27 @@ The `.env.example` file must contain placeholders only.
 
 ## 9. Docker Development
 
-Docker Compose will be used to coordinate local services.
+Docker Compose coordinates local services. The root `docker-compose.yml` currently defines:
 
-The initial infrastructure is expected to include:
+| Service    | Image                  | Host port (default) |
+| ---------- | ---------------------- | ------------------- |
+| `postgres` | `postgres:18-alpine`   | `127.0.0.1:5432`    |
+| `redis`    | `redis:8-alpine`       | `127.0.0.1:6379`    |
+| `web`      | Built from `apps/web/` | `127.0.0.1:3000`    |
 
-- PostgreSQL
-- Rust API
-- Python AI Service
+The Rust API and Python AI service will be added as they are implemented.
 
-The frontend and Redis may be added later.
+All ports bind to `127.0.0.1` only. Override them with `POSTGRES_PORT`, `REDIS_PORT`, and `WEB_PORT` in `.env` if they conflict with other local services.
 
-Start infrastructure:
+`POSTGRES_PASSWORD` and `REDIS_PASSWORD` are required; Compose refuses to start without them. Redis requires authentication.
+
+Start infrastructure (first create `.env` as described above):
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
+
+The frontend is then available at `http://localhost:3000`.
 
 Stop infrastructure:
 

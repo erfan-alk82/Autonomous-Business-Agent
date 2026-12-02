@@ -16,6 +16,8 @@ eggs/
 .eggs/
 lib/
 lib64/
+# Frontend source modules (`@/lib`) are code, not Python build output.
+!apps/web/src/lib/
 parts/
 sdist/
 var/
