@@ -186,21 +186,27 @@ The `.env.example` file must contain placeholders only.
 
 ## 9. Docker Development
 
-Docker Compose will be used to coordinate local services.
+Docker Compose coordinates local services. The root `docker-compose.yml` currently defines:
 
-The initial infrastructure is expected to include:
+| Service    | Image                  | Host port (default) |
+| ---------- | ---------------------- | ------------------- |
+| `postgres` | `postgres:18-alpine`   | `127.0.0.1:5432`    |
+| `redis`    | `redis:8-alpine`       | `127.0.0.1:6379`    |
+| `web`      | Built from `apps/web/` | `127.0.0.1:3000`    |
 
-- PostgreSQL
-- Rust API
-- Python AI Service
+The Rust API and Python AI service will be added as they are implemented.
 
-The frontend and Redis may be added later.
+All ports bind to `127.0.0.1` only. Override them with `POSTGRES_PORT`, `REDIS_PORT`, and `WEB_PORT` in `.env` if they conflict with other local services.
 
-Start infrastructure:
+`POSTGRES_PASSWORD` and `REDIS_PASSWORD` are required; Compose refuses to start without them. Redis requires authentication.
+
+Start infrastructure (first create `.env` as described above):
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
+
+The frontend is then available at `http://localhost:3000`.
 
 Stop infrastructure:
 
